@@ -24,7 +24,9 @@ jobs:
       run: |
         python3 -m cibuildwheel --output-dir dist
       env:
-        CIBW_BUILD: "cp39-* cp310-* cp311-* cp312-*"
+        # ssam.utils is built against the CPython 3.9+ limited API (abi3), so a single
+        # cp39 build produces a wheel that works on all newer Python versions too.
+        CIBW_BUILD: "cp39-*"
         CIBW_ENVIRONMENT: "PIP_ONLY_BINARY=numpy"
         CIBW_SKIP: "*musllinux* *i686*"
     - name: Publish package

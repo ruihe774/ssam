@@ -63,7 +63,10 @@ class SSAMDataset(object):
             # memory store
             return None, zarr.group()
         elif isinstance(store, str):
-            store = zarr.DirectoryStore(store)
+            if hasattr(zarr, "DirectoryStore"):
+                store = zarr.DirectoryStore(store)
+            else:
+                store = zarr.storage.LocalStore(store)
         return store, zarr.open_group(store=store, mode="a")
     
     def _try_flush(self):

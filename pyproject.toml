@@ -1,6 +1,45 @@
 [build-system]
 requires = [
-    "setuptools>=42",
-    "numpy>=1.26.4,<=2.0.2",
+    "setuptools>=64",
+    "numpy>=2.0",
 ]
 build-backend = "setuptools.build_meta"
+
+[project]
+name = "ssam"
+version = "1.1.2"
+description = "SSAM"
+readme = { file = "README.rst", content-type = "text/markdown" }
+authors = [
+    { name = "Jeongbin Park", email = "jeongbin.park@pusan.ac.kr" },
+]
+urls = { Homepage = "https://github.com/pnucolab/ssam" }
+license = "AGPL-3.0-or-later"
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: POSIX",
+]
+dependencies = [
+    "numpy>=2.0",
+    "zarr>=3.0",
+    "networkx",
+    "numba",
+    "scipy",
+    "pandas",
+    "matplotlib",
+    "seaborn",
+    "scikit-learn",
+    "umap-learn",
+    "leidenalg",
+    "sparse",
+    "scikit-image",
+    "dask",
+    "dask[array]",
+    "opencv-python",
+    "packaging",
+    "tqdm",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["ssam*"]
